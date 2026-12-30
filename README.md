@@ -11,6 +11,23 @@
 | **Repository** | `tau-csc307-holiday-24-10mss054` |
 | **Framework / Language** | Flutter / Dart |
 
-> This README is being expanded as Session 1 progresses. App 1 (Student Digital
-> ID & Profile Card) is under construction; App 2 (Smart Unit & CGPA Calculator)
-> will follow in the next session.
+> App 1 (Student Digital ID & Profile Card) has its Session 1 foundation in
+> place. App 2 (Smart Unit & CGPA Calculator) will follow in a later session.
+
+## Apps
+
+| Folder | App | Status |
+| --- | --- | --- |
+| `app1_profile_card/` | Student Digital ID & Profile Card | Session 1 complete — foundation ready, full profile card in Session 2 |
+| `app2_unit_converter/` | Smart Unit & CGPA Calculator | Not part of Session 1 |
+
+### Running App 1
+
+```bash
+cd app1_profile_card
+flutter pub get
+flutter run
+```
+
+See [`app1_profile_card/README.md`](app1_profile_card/README.md) for the
+project structure, dependencies and roadmap.

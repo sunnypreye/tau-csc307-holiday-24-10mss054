@@ -1,6 +1,6 @@
 {
-    "name": "app1_profile_card",
-    "short_name": "app1_profile_card",
+    "name": "Student Digital ID",
+    "short_name": "Student ID",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
