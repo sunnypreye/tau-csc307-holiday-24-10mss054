@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
-import 'cgpa_placeholder_screen.dart';
+import 'cgpa_calculator_screen.dart';
 import 'unit_converter_screen.dart';
 
 /// Root screen with the two-tab navigation:
 /// 1. Unit Converter (implemented in Session 1)
-/// 2. Quick CGPA Calculator (clearly labelled placeholder for Session 2)
+/// 2. Quick CGPA Calculator (implemented in Session 2)
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -137,7 +137,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         body: const TabBarView(
-          children: [UnitConverterScreen(), CgpaPlaceholderScreen()],
+          children: [UnitConverterScreen(), CgpaCalculatorScreen()],
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:app2_unit_converter/models/measurement_unit.dart';
+import 'package:app2_unit_converter/screens/cgpa_calculator_screen.dart';
 import 'package:app2_unit_converter/screens/home_screen.dart';
 import 'package:app2_unit_converter/widgets/app_card.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,11 +46,15 @@ void main() {
         MeasurementUnit.fahrenheit,
       );
 
-      // Session 2 placeholder is not the active tab.
-      expect(find.byKey(const Key('cgpaPlaceholderCard')), findsNothing);
+      // The CGPA calculator is on the second tab, not the default tab.
+      expect(
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
+        findsNothing,
+      );
+      expect(find.byType(CgpaCalculatorScreen), findsNothing);
     });
 
-    testWidgets('switches to the CGPA placeholder tab and back', (
+    testWidgets('switches to the working CGPA calculator tab and back', (
       WidgetTester tester,
     ) async {
       await pumpApp(tester);
@@ -57,33 +62,32 @@ void main() {
       await tester.tap(find.text('Quick CGPA Calculator').first);
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('cgpaPlaceholderCard')), findsOneWidget);
-      expect(find.text('Coming in Session 2'), findsOneWidget);
-      expect(find.textContaining('PLACEHOLDER'), findsOneWidget);
       expect(
-        find.textContaining('not implemented in Session 1'),
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
         findsOneWidget,
       );
-      expect(
-        find.textContaining('Session 1 scope: Unit Converter only'),
-        findsOneWidget,
-      );
+      expect(find.byType(CgpaCalculatorScreen), findsOneWidget);
+      expect(find.text('Course entry'), findsOneWidget);
+      expect(find.byKey(const Key('courseNameField')), findsOneWidget);
+      expect(find.byKey(const Key('creditUnitField')), findsOneWidget);
+      expect(find.byKey(const Key('gradeDropdownField')), findsOneWidget);
+      expect(find.byKey(const Key('addCourseButton')), findsOneWidget);
+      expect(find.byKey(const Key('courseListEmptyState')), findsOneWidget);
+      expect(find.byKey(const Key('cgpaSummaryEmptyState')), findsOneWidget);
 
-      // The placeholder contains no working calculator controls.
-      final Finder placeholder = find.byKey(const Key('cgpaPlaceholderCard'));
-      expect(
-        find.descendant(of: placeholder, matching: find.byType(TextField)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: placeholder, matching: find.byType(ElevatedButton)),
-        findsNothing,
-      );
+      // No Session 1 placeholder text or controls remain.
+      expect(find.byKey(const Key('cgpaPlaceholderCard')), findsNothing);
+      expect(find.textContaining('PLACEHOLDER'), findsNothing);
+      expect(find.textContaining('Coming in Session 2'), findsNothing);
       expect(find.byKey(const Key('categorySelector')), findsNothing);
 
       await tester.tap(find.text('Unit Converter').first);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('convertButton')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
+        findsNothing,
+      );
     });
 
     testWidgets('renders without overflow on a narrow 320 x 568 phone', (
@@ -108,13 +112,19 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byKey(const Key('conversionResultPanel')), findsOneWidget);
 
-      // The placeholder tab must also fit the narrow viewport.
+      // The CGPA calculator tab must also fit the narrow viewport.
       await tester.ensureVisible(find.text('Quick CGPA Calculator').first);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Quick CGPA Calculator').first);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const Key('cgpaPlaceholderCard')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('addCourseButton')), findsOneWidget);
+      expect(find.byKey(const Key('cgpaSummaryEmptyState')), findsOneWidget);
+      expect(find.byKey(const Key('courseListEmptyState')), findsOneWidget);
     });
 
     testWidgets('uses the side-by-side unit layout on a wide screen', (
@@ -137,25 +147,34 @@ void main() {
       // Both tabs work at this width.
       await tester.tap(find.text('Quick CGPA Calculator').first);
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('cgpaPlaceholderCard')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('addCourseButton')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('keeps the placeholder card content inside a short viewport', (
+    testWidgets('keeps the CGPA screen content reachable in a short viewport', (
       WidgetTester tester,
     ) async {
       await pumpApp(tester, size: const Size(360, 640));
       await tester.tap(find.text('Quick CGPA Calculator').first);
       await tester.pumpAndSettle();
 
-      // The placeholder is scrollable so all content remains reachable.
+      // The screen is scrollable so all content remains reachable.
       await tester.drag(
-        find.byKey(const PageStorageKey<String>('cgpaPlaceholderList')),
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
         const Offset(0, -500),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byType(AppCard), findsWidgets);
+      expect(find.byKey(const Key('courseListEmptyState')), findsOneWidget);
+      expect(
+        find.byKey(const PageStorageKey<String>('cgpaCalculatorList')),
+        findsOneWidget,
+      );
     });
   });
 }
