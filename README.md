@@ -11,15 +11,16 @@
 | **Repository** | `tau-csc307-holiday-24-10mss054` |
 | **Framework / Language** | Flutter / Dart |
 
-> App 1 (Student Digital ID & Profile Card) has its Session 1 foundation in
-> place. App 2 (Smart Unit & CGPA Calculator) will follow in a later session.
+> App 1 (Student Digital ID & Profile Card) now has its complete Session 2
+> profile interface. App 2 (Smart Unit & CGPA Calculator) will follow in a
+> later session.
 
 ## Apps
 
 | Folder | App | Status |
 | --- | --- | --- |
-| `app1_profile_card/` | Student Digital ID & Profile Card | Session 1 complete — foundation ready, full profile card in Session 2 |
-| `app2_unit_converter/` | Smart Unit & CGPA Calculator | Not part of Session 1 |
+| `app1_profile_card/` | Student Digital ID & Profile Card | Session 2 complete — full profile interface; dark-mode toggle planned for Session 3 |
+| `app2_unit_converter/` | Smart Unit & CGPA Calculator | Not part of Sessions 1–2 |
 
 ### Running App 1
 

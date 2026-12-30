@@ -11,19 +11,21 @@ abstract final class AppTheme {
 
   /// Theme used when the device is in light mode.
   static ThemeData light() {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      surface: AppColors.lightSurface,
-      onSurface: AppColors.textPrimary,
-      outlineVariant: AppColors.lightOutline,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.primary,
+          onPrimary: Colors.white,
+          surface: AppColors.lightSurface,
+          onSurface: AppColors.textPrimary,
+          outlineVariant: AppColors.lightOutline,
+        );
 
     final base = ThemeData(
       colorScheme: colorScheme,
+      fontFamily: 'Roboto',
       scaffoldBackgroundColor: AppColors.lightBackground,
     );
 
@@ -57,19 +59,21 @@ abstract final class AppTheme {
 
   /// Theme used when the device is in dark mode.
   static ThemeData dark() {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: const Color(0xFF7FB0FF),
-      onPrimary: const Color(0xFF06224A),
-      surface: AppColors.darkSurface,
-      onSurface: AppColors.darkTextPrimary,
-      outlineVariant: AppColors.darkOutline,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: const Color(0xFF7FB0FF),
+          onPrimary: const Color(0xFF06224A),
+          surface: AppColors.darkSurface,
+          onSurface: AppColors.darkTextPrimary,
+          outlineVariant: AppColors.darkOutline,
+        );
 
     final base = ThemeData(
       colorScheme: colorScheme,
+      fontFamily: 'Roboto',
       scaffoldBackgroundColor: AppColors.darkBackground,
     );
 
@@ -112,6 +116,11 @@ abstract final class AppTheme {
         letterSpacing: -0.5,
         color: primaryText,
       ),
+      headlineSmall: base.headlineSmall?.copyWith(
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.3,
+        color: primaryText,
+      ),
       titleLarge: base.titleLarge?.copyWith(
         fontWeight: FontWeight.w700,
         color: primaryText,
@@ -121,10 +130,8 @@ abstract final class AppTheme {
         color: primaryText,
       ),
       bodyLarge: base.bodyLarge?.copyWith(color: primaryText, height: 1.45),
-      bodyMedium: base.bodyMedium?.copyWith(
-        color: secondaryText,
-        height: 1.45,
-      ),
+      bodyMedium: base.bodyMedium?.copyWith(color: secondaryText, height: 1.45),
+      bodySmall: base.bodySmall?.copyWith(color: secondaryText, height: 1.4),
       labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w600),
       labelMedium: base.labelMedium?.copyWith(
         fontWeight: FontWeight.w700,

@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Rounded "TAU" monogram that anchors the app's university branding.
 class TauBrandMark extends StatelessWidget {
-  const TauBrandMark({super.key, this.size = 64});
+  const TauBrandMark({super.key, this.size = 64, this.onBrand = false});
 
   /// Width and height of the mark in logical pixels.
   final double size;
+
+  /// Renders a light, translucent version for use on blue brand surfaces.
+  final bool onBrand;
 
   @override
   Widget build(BuildContext context) {
@@ -21,17 +24,29 @@ class TauBrandMark extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: isDark
+          colors: onBrand
+              ? [
+                  Colors.white.withValues(alpha: 0.30),
+                  Colors.white.withValues(alpha: 0.10),
+                ]
+              : isDark
               ? const [AppColors.primaryBright, AppColors.primary]
               : const [AppColors.primary, AppColors.primaryDark],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: isDark ? 0.45 : 0.28),
-            blurRadius: size * 0.35,
-            offset: Offset(0, size * 0.12),
-          ),
-        ],
+        border: onBrand
+            ? Border.all(color: Colors.white.withValues(alpha: 0.35))
+            : null,
+        boxShadow: onBrand
+            ? null
+            : [
+                BoxShadow(
+                  color: AppColors.primary.withValues(
+                    alpha: isDark ? 0.45 : 0.28,
+                  ),
+                  blurRadius: size * 0.35,
+                  offset: Offset(0, size * 0.12),
+                ),
+              ],
       ),
       child: Text(
         'TAU',

@@ -1,4 +1,4 @@
-import 'package:app1_profile_card/screens/foundation_screen.dart';
+import 'package:app1_profile_card/screens/profile_screen.dart';
 import 'package:app1_profile_card/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +22,7 @@ class StudentIdApp extends StatelessWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ThemeMode.system,
-      home: const FoundationScreen(),
+      home: const ProfileScreen(),
     );
   }
 }

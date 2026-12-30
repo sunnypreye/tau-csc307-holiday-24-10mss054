@@ -13,11 +13,13 @@ abstract final class AppColors {
 
   // Light mode surfaces.
   static const Color lightBackground = Color(0xFFF4F8FD);
+  static const Color lightBackgroundAlt = Color(0xFFE7F0FB);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightOutline = Color(0xFFDCE6F2);
 
   // Dark mode surfaces.
   static const Color darkBackground = Color(0xFF0A1424);
+  static const Color darkBackgroundAlt = Color(0xFF0E1D33);
   static const Color darkSurface = Color(0xFF121F33);
   static const Color darkOutline = Color(0xFF243650);
 
