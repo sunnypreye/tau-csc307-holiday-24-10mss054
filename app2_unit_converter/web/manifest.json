@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#F4F7FB",
     "theme_color": "#1A56DB",
-    "description": "Smart Unit & CGPA Calculator - TAU-CSC 307 Holiday Assignment (Session 1: Unit Converter)",
+    "description": "Smart Unit & CGPA Calculator - TAU-CSC 307 Holiday Assignment",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

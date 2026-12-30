@@ -20,13 +20,22 @@ class CourseInputForm extends StatefulWidget {
 }
 
 class _CourseInputFormState extends State<CourseInputForm> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  // Replaced after each successful add so the fields start from a genuinely
+  // fresh state. Calling FormState.reset() on controlled TextFormFields would
+  // restore the text captured when they were last built into the field value,
+  // which would validate stale text after the controllers are cleared.
+  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   // Created once with the State and disposed below; never recreated on rebuild.
   final TextEditingController _courseNameController = TextEditingController();
   final TextEditingController _creditUnitController = TextEditingController();
 
   Grade? _selectedGrade;
+
+  // Validation starts only after the first Add Course attempt so untouched
+  // fields are not flagged while the user is still filling the form. Once an
+  // attempt has been made, errors update live as the user corrects them.
+  bool _hasAttemptedSubmit = false;
 
   @override
   void dispose() {
@@ -38,6 +47,9 @@ class _CourseInputFormState extends State<CourseInputForm> {
   void _handleAddCourse() {
     FocusManager.instance.primaryFocus?.unfocus();
 
+    if (!_hasAttemptedSubmit) {
+      setState(() => _hasAttemptedSubmit = true);
+    }
     final bool isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) {
       return;
@@ -69,11 +81,15 @@ class _CourseInputFormState extends State<CourseInputForm> {
     widget.onCourseAdded(course);
 
     // Reset the form for the next entry. The controllers are cleared rather
-    // than recreated, and the grade returns to its unselected state.
+    // than recreated, the grade returns to its unselected state, and a new
+    // form key discards the old field state.
     _courseNameController.clear();
     _creditUnitController.clear();
-    _formKey.currentState?.reset();
-    setState(() => _selectedGrade = null);
+    setState(() {
+      _selectedGrade = null;
+      _hasAttemptedSubmit = false;
+      _formKey = GlobalKey<FormState>();
+    });
   }
 
   void _handleGradeChanged(Grade? grade) {
@@ -125,16 +141,9 @@ class _CourseInputFormState extends State<CourseInputForm> {
       borderRadius: BorderRadius.circular(14),
       dropdownColor: Colors.white,
       style: inputStyle,
-      hint: const Text(
-        'Select grade',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w400,
-          color: AppColors.hint,
-        ),
-      ),
+      // No hint: without one the field reports itself as empty until a grade is
+      // chosen, so the label rests inline like the neighbouring text fields
+      // instead of floating above an empty box.
       decoration: const InputDecoration(
         labelText: 'Grade',
         prefixIcon: Icon(Icons.workspace_premium_outlined, size: 20),
@@ -163,7 +172,9 @@ class _CourseInputFormState extends State<CourseInputForm> {
         const SizedBox(height: 16),
         Form(
           key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+          autovalidateMode: _hasAttemptedSubmit
+              ? AutovalidateMode.onUserInteraction
+              : AutovalidateMode.disabled,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

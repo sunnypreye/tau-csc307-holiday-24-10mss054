@@ -269,6 +269,52 @@ void main() {
       expect(_gradeDropdown(tester).value, isNull);
     });
 
+    testWidgets('selects every supported grade A-F and calculates correctly', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester, size: const Size(430, 932));
+      await _openCgpaTab(tester);
+
+      const List<(String, int)> grades = [
+        ('A', 5),
+        ('B', 4),
+        ('C', 3),
+        ('D', 2),
+        ('E', 1),
+        ('F', 0),
+      ];
+
+      for (int index = 0; index < grades.length; index++) {
+        final (String grade, int gradePoint) = grades[index];
+        await _addCourse(
+          tester,
+          name: 'CSC30${index + 1}',
+          credit: '3',
+          grade: grade,
+        );
+        _expectCourseItem(
+          tester,
+          index,
+          name: 'CSC30${index + 1}',
+          credit: '3',
+          grade: grade,
+          gradePoint: '$gradePoint',
+          qualityPoints: '${3 * gradePoint}',
+        );
+      }
+
+      // 3 units × (5 + 4 + 3 + 2 + 1 + 0) = 45 quality points over 18 units.
+      _expectSummary(
+        tester,
+        courses: '6',
+        credits: '18',
+        qualityPoints: '45',
+        gpa: '2.50 / 5.00',
+      );
+      expect(find.text('6 courses'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('3 credit units with grade F gives 0.00 GPA', (
       WidgetTester tester,
     ) async {
@@ -434,6 +480,78 @@ void main() {
         _expectEmptyCgpa(tester);
       },
     );
+
+    testWidgets('does not flag untouched fields until Add Course is pressed', (
+      WidgetTester tester,
+    ) async {
+      await pumpApp(tester);
+      await _openCgpaTab(tester);
+
+      // Filling the form must not show errors for fields still untouched.
+      await _enterText(tester, _nameFieldKey, 'CSC301');
+      expect(find.text('Enter a credit unit.'), findsNothing);
+      expect(find.text('Select a grade.'), findsNothing);
+
+      await _enterText(tester, _creditFieldKey, '3');
+      expect(find.text('Select a grade.'), findsNothing);
+
+      // After a failed submission errors appear and clear live as they are
+      // corrected.
+      await _tapVisible(tester, find.byKey(_addButtonKey));
+      expect(find.text('Select a grade.'), findsOneWidget);
+      _expectEmptyCgpa(tester);
+
+      await _selectGrade(tester, 'A');
+      expect(find.text('Select a grade.'), findsNothing);
+
+      await _tapVisible(tester, find.byKey(_addButtonKey));
+      _expectCourseItem(
+        tester,
+        0,
+        name: 'CSC301',
+        credit: '3',
+        grade: 'A',
+        gradePoint: '5',
+        qualityPoints: '15',
+      );
+
+      // A successful add resets the form to a quiet, genuinely empty state:
+      // submitting it immediately must flag every required field rather than
+      // validating text left over from the previous entry.
+      await _tapVisible(tester, find.byKey(_addButtonKey));
+      expect(find.text('Enter a course code or course name.'), findsOneWidget);
+      expect(find.text('Enter a credit unit.'), findsOneWidget);
+      expect(find.text('Select a grade.'), findsOneWidget);
+      // The rejected submission leaves the existing course and totals alone.
+      _expectSummary(
+        tester,
+        courses: '1',
+        credits: '3',
+        qualityPoints: '15',
+        gpa: '5.00 / 5.00',
+      );
+
+      // Once errors are visible they clear live as each field is corrected.
+      await _enterText(tester, _nameFieldKey, 'MTH302');
+      expect(find.text('Enter a course code or course name.'), findsNothing);
+      expect(find.text('Enter a credit unit.'), findsOneWidget);
+
+      await _enterText(tester, _creditFieldKey, '2');
+      expect(find.text('Enter a credit unit.'), findsNothing);
+      expect(find.text('Select a grade.'), findsOneWidget);
+
+      await _selectGrade(tester, 'B');
+      expect(find.text('Select a grade.'), findsNothing);
+
+      await _tapVisible(tester, find.byKey(_addButtonKey));
+      _expectSummary(
+        tester,
+        courses: '2',
+        credits: '5',
+        qualityPoints: '23',
+        gpa: '4.60 / 5.00',
+      );
+    });
 
     testWidgets('whitespace-only course name is rejected', (
       WidgetTester tester,
