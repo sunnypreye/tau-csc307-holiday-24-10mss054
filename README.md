@@ -45,8 +45,9 @@ keeps all student details in a single model.
 - **Responsive layout** verified at 320×568, 375×812, 412×915, 834×1112 and
   1280×900 with no overflow, clipping or overlap.
 - **Single source of truth**: all student values come from `Student.current`
-  in `app1_profile_card/lib/models/student.dart`. Unconfirmed values (level,
-  email, phone, GitHub) display the neutral placeholder "Not provided".
+  in `app1_profile_card/lib/models/student.dart`, including the confirmed
+  phone, email and 300 Level. Unconfirmed values (currently GitHub) display
+  the neutral placeholder "Not provided".
 - **Automated tests**: 17 model, theme, widget, accessibility, theme-toggle and
   responsiveness tests.
 - **Bundled Roboto fonts** so the web build does not depend on runtime font

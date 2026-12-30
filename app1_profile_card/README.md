@@ -23,9 +23,10 @@ desktop screens. A pinned **Appearance** bar under the header holds a working
 Light/Dark mode switch so the theme can be changed at any time.
 
 All student-specific values come from one object, `Student.current`, in
-`lib/models/student.dart`. Values that have not been supplied (academic level,
-email, phone, GitHub) display the neutral placeholder **"Not provided"**
-instead of invented details.
+`lib/models/student.dart`. The confirmed academic level (**300 Level**), email
+(**sunny.sunny@st.tau.edu.ng**) and phone (**08084485190**) are displayed
+directly from it. Any value that has not been supplied—currently GitHub—shows
+the neutral placeholder **"Not provided"** instead of invented details.
 
 ## Features
 
@@ -173,10 +174,10 @@ static const Student current = Student(
   department: 'Software Engineering',
   institution: 'Thomas Adewumi University',
   course: 'TAU-CSC 307 — Mobile App Development with Flutter',
-  level: 'Not provided',        // replace with e.g. '200 Level' when confirmed
-  email: 'Not provided',        // replace with the real email address
-  phone: 'Not provided',        // replace with the real phone number
-  github: 'Not provided',       // replace with the GitHub username
+  level: '300 Level',
+  email: 'sunny.sunny@st.tau.edu.ng',
+  phone: '08084485190',
+  github: notProvided,          // replace when the GitHub username is confirmed
   biography: '...',
 );
 ```
@@ -204,8 +205,8 @@ phone while the theme switch stays usable.
 
 ## Notes and limitations
 
-- Academic level, email, phone and GitHub show **"Not provided"** until the
-  student supplies real values in `Student.current`.
+- GitHub shows **"Not provided"** until the student supplies a real username in
+  `Student.current`.
 - No student photograph was supplied; the circular initials avatar ("SS") is
   the intended placeholder.
 - The manual theme choice lasts for the app session; on a fresh launch the app

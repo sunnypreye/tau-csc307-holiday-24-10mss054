@@ -113,21 +113,24 @@ void main() {
         student.course,
         'TAU-CSC 307 — Mobile App Development with Flutter',
       );
+      expect(student.level, '300 Level');
+      expect(student.email, 'sunny.sunny@st.tau.edu.ng');
+      expect(student.phone, '08084485190');
+      expect(student.hasLevel, isTrue);
+      expect(student.hasEmail, isTrue);
+      expect(student.hasPhone, isTrue);
       expect(student.biography, isNotEmpty);
     });
 
-    test('unconfirmed fields fall back to the neutral placeholder', () {
-      const student = Student.current;
+    test(
+      'remaining unconfirmed fields fall back to the neutral placeholder',
+      () {
+        const student = Student.current;
 
-      expect(student.level, Student.notProvided);
-      expect(student.email, Student.notProvided);
-      expect(student.phone, Student.notProvided);
-      expect(student.github, Student.notProvided);
-      expect(student.hasLevel, isFalse);
-      expect(student.hasEmail, isFalse);
-      expect(student.hasPhone, isFalse);
-      expect(student.hasGithub, isFalse);
-    });
+        expect(student.github, Student.notProvided);
+        expect(student.hasGithub, isFalse);
+      },
+    );
 
     test(
       'provided values are detected and initials use first and last name',
@@ -219,6 +222,7 @@ void main() {
       expect(find.text('Institution'), findsOneWidget);
       expect(find.text('Thomas Adewumi University'), findsOneWidget);
       expect(find.text('Academic Level'), findsOneWidget);
+      expect(find.text('300 Level'), findsOneWidget);
       expect(
         find.text('TAU-CSC 307 — Mobile App Development with Flutter'),
         findsOneWidget,
@@ -238,8 +242,10 @@ void main() {
       expect(find.text('Email'), findsOneWidget);
       expect(find.text('Phone'), findsOneWidget);
       expect(find.text('GitHub'), findsOneWidget);
+      expect(find.text('sunny.sunny@st.tau.edu.ng'), findsOneWidget);
+      expect(find.text('08084485190'), findsOneWidget);
       expect(find.byType(ListTile), findsNWidgets(3));
-      expect(find.text(Student.notProvided), findsNWidgets(4));
+      expect(find.text(Student.notProvided), findsOneWidget);
 
       // Appearance control and initial (system -> light) theme.
       expect(find.byType(Switch), findsOneWidget);
@@ -264,7 +270,10 @@ void main() {
         expect(find.text('Sunny Preye Sunny'), findsOneWidget);
         expect(find.text('Matric No · 24/10mss054'), findsOneWidget);
         expect(find.text('Software Engineering'), findsOneWidget);
-        expect(find.text(Student.notProvided), findsNWidgets(4));
+        expect(find.text('300 Level'), findsOneWidget);
+        expect(find.text('sunny.sunny@st.tau.edu.ng'), findsOneWidget);
+        expect(find.text('08084485190'), findsOneWidget);
+        expect(find.text(Student.notProvided), findsOneWidget);
         expect(find.byType(ListTile), findsNWidgets(3));
         expect(tester.takeException(), isNull);
 
@@ -301,7 +310,10 @@ void main() {
         expect(tester.platformDispatcher.platformBrightness, Brightness.dark);
         expectLightAppearance(tester);
         expect(find.text('Sunny Preye Sunny'), findsOneWidget);
-        expect(find.text('Not provided'), findsNWidgets(4));
+        expect(find.text('300 Level'), findsOneWidget);
+        expect(find.text('sunny.sunny@st.tau.edu.ng'), findsOneWidget);
+        expect(find.text('08084485190'), findsOneWidget);
+        expect(find.text('Not provided'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
@@ -442,9 +454,12 @@ void main() {
         expect(firstCardColor(tester), AppColors.darkSurface);
         expect(find.text('Sunny Preye Sunny'), findsOneWidget);
         expect(find.text('Matric No · 24/10mss054'), findsOneWidget);
+        expect(find.text('300 Level'), findsOneWidget);
+        expect(find.text('sunny.sunny@st.tau.edu.ng'), findsOneWidget);
+        expect(find.text('08084485190'), findsOneWidget);
         expect(find.text('GitHub'), findsOneWidget);
         expect(find.byType(ListTile), findsNWidgets(3));
-        expect(find.text(Student.notProvided), findsNWidgets(4));
+        expect(find.text(Student.notProvided), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }
@@ -489,7 +504,10 @@ void main() {
         final github = tester.getRect(find.text('GitHub'));
         expect(github.top, greaterThanOrEqualTo(0));
         expect(github.bottom, lessThanOrEqualTo(568));
-        expect(find.text('Not provided'), findsNWidgets(4));
+        expect(find.text('300 Level'), findsOneWidget);
+        expect(find.text('sunny.sunny@st.tau.edu.ng'), findsOneWidget);
+        expect(find.text('08084485190'), findsOneWidget);
+        expect(find.text('Not provided'), findsOneWidget);
 
         // The appearance bar stays pinned while the profile scrolls.
         final switchFinder = find.byKey(ThemeSwitcher.switchKey);

@@ -21,7 +21,7 @@ class Student {
 
   /// Details confirmed for this assignment.
   ///
-  /// To fill in the level or contact details later, replace the corresponding
+  /// To fill in a remaining contact detail later, replace the corresponding
   /// [notProvided] value in this single object; every screen updates from here.
   static const Student current = Student(
     fullName: 'Sunny Preye Sunny',
@@ -29,9 +29,9 @@ class Student {
     department: 'Software Engineering',
     institution: 'Thomas Adewumi University',
     course: 'TAU-CSC 307 — Mobile App Development with Flutter',
-    level: notProvided,
-    email: notProvided,
-    phone: notProvided,
+    level: '300 Level',
+    email: 'sunny.sunny@st.tau.edu.ng',
+    phone: '08084485190',
     github: notProvided,
     biography:
         'Software Engineering student at Thomas Adewumi University. '
