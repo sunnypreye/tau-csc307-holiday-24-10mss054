@@ -1,0 +1,13 @@
+# Operating system and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Note: Flutter/Dart build outputs (build/, .dart_tool/, etc.) are ignored by
+# the default .gitignore inside each Flutter application folder.
