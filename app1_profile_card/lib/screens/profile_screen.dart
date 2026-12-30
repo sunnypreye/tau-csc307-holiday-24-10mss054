@@ -4,12 +4,15 @@ import 'package:app1_profile_card/widgets/app_header.dart';
 import 'package:app1_profile_card/widgets/contact_tile.dart';
 import 'package:app1_profile_card/widgets/section_card.dart';
 import 'package:app1_profile_card/widgets/student_profile_card.dart';
+import 'package:app1_profile_card/widgets/theme_switcher.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Main Student Digital ID screen.
 ///
 /// The layout is a single scrollable column on phones and switches to two
-/// columns on wide screens (tablets in landscape and desktops).
+/// columns on wide screens (tablets in landscape and desktops). A compact
+/// appearance bar pinned beneath the header holds the Light/Dark theme switch
+/// so it stays reachable at every scroll position and screen size.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, this.student = Student.current});
 
@@ -18,6 +21,9 @@ class ProfileScreen extends StatelessWidget {
 
   /// Width at which the biography and contact sections move beside the card.
   static const double wideLayoutBreakpoint = 860;
+
+  /// Key on the gradient background, used by tests to check theme colours.
+  static const Key backgroundKey = Key('profile-background');
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +77,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: StudentAppHeader(institution: student.institution),
       body: Container(
+        key: backgroundKey,
         // Expand so the background gradient covers the whole viewport even
         // when the content is shorter than the screen (e.g. on tablets).
         constraints: const BoxConstraints.expand(),
@@ -98,50 +105,82 @@ class ProfileScreen extends StatelessWidget {
                   : 28.0;
               final isWide = width >= wideLayoutBreakpoint;
 
-              return SingleChildScrollView(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1040),
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        horizontalPadding,
-                        isWide ? 28 : 20,
-                        horizontalPadding,
-                        32,
+              final sections = isWide
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 11, child: profileCard),
+                        const SizedBox(width: 24),
+                        Expanded(
+                          flex: 9,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              aboutSection,
+                              const SizedBox(height: 20),
+                              contactSection,
+                            ],
+                          ),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        profileCard,
+                        const SizedBox(height: 20),
+                        aboutSection,
+                        const SizedBox(height: 20),
+                        contactSection,
+                      ],
+                    );
+
+              return Column(
+                children: [
+                  // Pinned appearance bar: shares the header colour so it
+                  // reads as part of the app bar while keeping the theme
+                  // switch visible above the scrolling profile content.
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPadding,
+                      8,
+                      horizontalPadding,
+                      10,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1040),
+                        child: Align(
+                          alignment: isWide
+                              ? Alignment.centerRight
+                              : Alignment.center,
+                          child: SizedBox(
+                            width: isWide ? 320 : double.infinity,
+                            child: const ThemeSwitcher(),
+                          ),
+                        ),
                       ),
-                      child: isWide
-                          ? Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(flex: 11, child: profileCard),
-                                const SizedBox(width: 24),
-                                Expanded(
-                                  flex: 9,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      aboutSection,
-                                      const SizedBox(height: 20),
-                                      contactSection,
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                profileCard,
-                                const SizedBox(height: 20),
-                                aboutSection,
-                                const SizedBox(height: 20),
-                                contactSection,
-                              ],
-                            ),
                     ),
                   ),
-                ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1040),
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              horizontalPadding,
+                              isWide ? 14 : 6,
+                              horizontalPadding,
+                              32,
+                            ),
+                            child: sections,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               );
             },
           ),

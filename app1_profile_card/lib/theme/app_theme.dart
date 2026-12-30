@@ -3,13 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Theme configuration for the Student Digital ID application.
 ///
-/// Light and dark variants are both defined up front so Session 3 can add a
-/// user-controlled theme switch without restructuring the app.
+/// Both variants are handed to [MaterialApp]; [ThemeController] decides at
+/// runtime whether the app follows the device or uses the mode chosen with the
+/// Light/Dark switch.
 abstract final class AppTheme {
   /// Corner radius shared by cards across the application.
   static const double cardRadius = 20;
 
-  /// Theme used when the device is in light mode.
+  /// Theme applied in Light Mode.
   static ThemeData light() {
     final colorScheme =
         ColorScheme.fromSeed(
@@ -57,7 +58,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// Theme used when the device is in dark mode.
+  /// Theme applied in Dark Mode.
   static ThemeData dark() {
     final colorScheme =
         ColorScheme.fromSeed(
